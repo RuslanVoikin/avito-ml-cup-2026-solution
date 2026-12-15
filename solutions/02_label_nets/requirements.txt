@@ -1,0 +1,6 @@
+# Python 3.11. The versions the models were trained and the submission was built with. torch 2.10.0 from PyPI is the CUDA 12.8 build (2.10.0+cu128).
+torch==2.10.0
+numpy==1.26.4
+polars==1.14.0
+scipy==1.17.1
+click==8.1.8

@@ -1,0 +1,24 @@
+# code only: no weights, predictions or data
+*.parquet
+*.pt
+*.npy
+*.npz
+# environments
+.venv*/
+__pycache__/
+# inputs linked by blend/link_inputs.sh and outputs of the blend
+blend/data/
+blend/team_inputs/
+blend/sample_submission.parquet
+blend/runs/remote
+blend/runs/hz_*
+blend/runs/blend-45-*
+blend/runs/proposals/d15t/
+blend/repro_out/
+*.partial
+# data, caches and results of solution 4 (created by its run_all.sh)
+solutions/04_block096/data/
+solutions/04_block096/runs/
+solutions/04_block096/logs/
+solutions/04_block096/submissions/
+solutions/04_block096/.venv/

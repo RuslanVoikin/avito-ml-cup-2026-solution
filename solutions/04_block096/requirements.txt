@@ -1,0 +1,11 @@
+# Python 3.11. Версии — те, на которых получен блок 096.
+torch==2.10.0
+numpy==2.4.6
+polars==1.44.2
+pyarrow==26.0.0
+duckdb==2.0.0
+scipy==1.17.1
+numba==0.68.1
+scikit-learn==1.9.1
+lightgbm==4.7.0
+joblib==1.6.0

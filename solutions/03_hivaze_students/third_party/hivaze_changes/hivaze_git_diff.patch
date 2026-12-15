@@ -1,0 +1,174 @@
+diff --git a/avito_ranker/data/loader.py b/avito_ranker/data/loader.py
+index 1c494ec..18a413d 100644
+--- a/avito_ranker/data/loader.py
++++ b/avito_ranker/data/loader.py
+@@ -20,6 +20,7 @@ at most 512 feeds and at most 32,768 padded candidates in training.
+ """
+ from __future__ import annotations
+ 
++import os
+ from collections.abc import Sequence
+ from dataclasses import dataclass
+ 
+@@ -84,6 +85,7 @@ class SplitTensors:
+     # Set by the stages that need them.
+     domain_mix: Tensor | None = None       # float32 [n_feeds, 3], see set_domain_mix
+     finetune_extras: Tensor | None = None  # float32 [n_candidates, n_extras], see attach_finetune_extras
++    host_inputs: bool = False  # patch (our box): inputs and f1..f5 live in host RAM, rows shipped per batch
+ 
+     @property
+     def n_feeds(self) -> int:
+@@ -178,6 +180,12 @@ class SplitTensors:
+         history_embedding[history_missing] = 0.0
+ 
+         user_embedding = self.user_embedding[feed].float()
++        row_host = None
++        if self.host_inputs:  # the same rows as `row`, computed on the CPU (no device sync)
++            sizes_host = self.feed_sizes[feed_ids][:, None]
++            first_host = self.candidate_offsets[feed_ids][:, None]
++            slot_host = np.arange(width)[None, :]
++            row_host = torch.from_numpy(np.where(slot_host < sizes_host, first_host + slot_host, first_host))
+         batch = Batch(
+             feed_index=feed,
+             feed_size=size,
+@@ -189,7 +197,7 @@ class SplitTensors:
+             candidate_unit=unit_length(embedding),
+             candidate_no_embedding=no_embedding,
+             candidate_category=self.candidate_category[row].long(),
+-            candidate_numeric=self.candidate_numeric[row],
++            candidate_numeric=self._take(self.candidate_numeric, row, row_host),
+             history_mask=history_mask,
+             history_unit=unit_length(history_embedding),
+             history_has_embedding=~history_missing,
+@@ -198,7 +206,7 @@ class SplitTensors:
+             history_event_source=self.history_event_source[event].long(),
+             user_embedding=user_embedding,
+             user_unit=unit_length(user_embedding),
+-            inputs=self.inputs[row].float(),
++            inputs=self._take(self.inputs, row, row_host).float(),
+         )
+         if self.candidate_target is not None:
+             batch.target = self.candidate_target[row].float() * candidate_mask
+@@ -210,6 +218,15 @@ class SplitTensors:
+             batch.position = self.candidate_position[row].long()
+         return batch
+ 
++    def _take(self, table: Tensor, row: Tensor, row_host: Tensor | None) -> Tensor:
++        """table[row] on the device; in host-inputs mode the table is on the host and only the batch rows are shipped."""
++        if row_host is None:
++            return table[row]
++        part = table[row_host]
++        if self.device.type == 'cuda':
++            part = part.pin_memory()
++        return part.to(self.device, non_blocking=True)
++
+     def scatter(self, flat_scores: Tensor, batch: Batch, scores: Tensor) -> None:
+         """Write the padded scores ``[B, M]`` of a batch into a flat buffer aligned with the candidate rows."""
+         mask = batch.candidate_mask
+@@ -246,6 +263,13 @@ def plan_batches(feed_sizes: np.ndarray, feed_ids: np.ndarray, max_candidates: i
+     return batches
+ 
+ 
++def _inputs_on_host(split: str, view: InputView) -> Tensor:
++    """Host-RAM twin of _inputs_on_device (patch): the same float16 values, stacked on the CPU."""
++    columns = [torch.from_numpy(column.scale(load_input(split, column.file, mmap=False))).to(torch.float16)
++               for column in view.columns]
++    return torch.stack(columns, 1)
++
++
+ def _inputs_on_device(split: str, view: InputView, device: torch.device) -> Tensor:
+     """The view's inputs after their fixed scaling, float16 ``[n_candidates, n_inputs]``.
+ 
+@@ -268,6 +292,7 @@ def load_split(split: str, view: InputView | str, device: str | torch.device = "
+     if isinstance(view, str):
+         view = load_recipe(view).view
+     device = torch.device(device)
++    host = os.environ.get("AVITO_HOST_INPUTS", "0") == "1"
+     feeds = read_feeds(split)
+ 
+     def on_device(array: np.ndarray) -> Tensor:
+@@ -300,7 +325,8 @@ def load_split(split: str, view: InputView | str, device: str | torch.device = "
+         is_anonymous=on_device(user_ids == 0),
+         candidate_embedding_row=on_device(flat("cand_emb_idx")),
+         candidate_category=on_device(flat("cand_category_id").astype(np.int16)),
+-        candidate_numeric=torch.stack([on_device(flat(f"cand_f{k}")) for k in range(1, 6)], dim=1),
++        candidate_numeric=(torch.stack([torch.from_numpy(np.ascontiguousarray(flat(f"cand_f{k}"))) for k in range(1, 6)], dim=1)
++                           if host else torch.stack([on_device(flat(f"cand_f{k}")) for k in range(1, 6)], dim=1)),
+         candidate_target=None if targets is None else on_device(targets.astype(np.int8)),
+         candidate_position=on_device(flat("cand_pos")) if has_flat(split, "cand_pos") else None,
+         history_embedding_row=on_device(flat("hist_emb_idx")),
+@@ -308,5 +334,6 @@ def load_split(split: str, view: InputView | str, device: str | torch.device = "
+         history_event_type=on_device(flat("hist_event_type")),
+         history_event_source=on_device(flat("hist_event_source")),
+         item_table=on_device(np.array(read_item_embeddings(split))),
+-        inputs=_inputs_on_device(split, view, device),
++        inputs=_inputs_on_host(split, view) if host else _inputs_on_device(split, view, device),
++        host_inputs=host,
+     )
+diff --git a/avito_ranker/model/checkpoint.py b/avito_ranker/model/checkpoint.py
+index 1be3765..4029375 100644
+--- a/avito_ranker/model/checkpoint.py
++++ b/avito_ranker/model/checkpoint.py
+@@ -65,7 +65,7 @@ def build_ranker(checkpoint: Checkpoint, n_finetune_extras: int = 0) -> Ranker:
+     adds_branch = bool(n_finetune_extras) and not config.n_finetune_extras
+     if adds_branch:
+         config = config.with_finetune_extras(n_finetune_extras)
+-    model = Ranker(config)
++    model = _arch_model(config)
+     result = model.load_state_dict(checkpoint.state, strict=False)
+     allowed_missing = {key for key in model.state_dict() if key.startswith("finetune_mlp.")} if adds_branch else set()
+     if result.unexpected_keys or set(result.missing_keys) - allowed_missing:
+@@ -201,3 +201,11 @@ def _read_stored_member(raw: dict) -> Checkpoint:
+     if "finetune_mlp.0.weight" in state:
+         config = config.with_finetune_extras(state["finetune_mlp.0.weight"].shape[1])
+     return Checkpoint(config, state, RANDOM_ORDER, {"args": raw.get("args", {})})
++
++
++def _arch_model(config):  # PATCH (our box, 27.11, model 4): AVITO_ARCH=votes -> vote ranker; anything else -> the package's own Ranker
++    import os
++    if os.environ.get("AVITO_ARCH", "set") == "votes":
++        from vote_ranker_glue import VoteRanker
++        return VoteRanker(config)
++    return Ranker(config)
+diff --git a/avito_ranker/training/train.py b/avito_ranker/training/train.py
+index 167d670..9ae5d8b 100644
+--- a/avito_ranker/training/train.py
++++ b/avito_ranker/training/train.py
+@@ -352,7 +352,7 @@ def _prepare_run(recipe: TrainingRecipe, seed: int, device: torch.device, log: R
+     log(f"exploration probability: mean {exploration_np.mean():.4f}, feeds above 0.5 "
+         f"{(exploration_np > 0.5).sum()}, training feeds {len(feeds)}")
+ 
+-    model = Ranker(config).to(device)
++    model = _arch_model(config).to(device)
+     model.set_dense_scaling(*dense_statistics(train, feeds, config.view))
+     train.set_domain_mix(exploration_np)
+     exploration = torch.from_numpy(exploration_np).to(device)
+@@ -458,3 +458,11 @@ def train_member(recipe: TrainingRecipe, seed: int, name: str, out_dir: Path | N
+         save_scores(files.predictions["test"], predict(model, test))
+         log(f"saved {files.checkpoint.name} and the val and test predictions")
+     return files
++
++
++def _arch_model(config):  # PATCH (our box, 27.11, model 4): AVITO_ARCH=votes -> vote ranker; anything else -> the package's own Ranker
++    import os
++    if os.environ.get("AVITO_ARCH", "set") == "votes":
++        from vote_ranker_glue import VoteRanker
++        return VoteRanker(config)
++    return Ranker(config)
+diff --git a/configs/paths.toml b/configs/paths.toml
+index de7e9ca..15561d9 100644
+--- a/configs/paths.toml
++++ b/configs/paths.toml
+@@ -35,6 +35,12 @@ probability = "artifacts/exploration/train_prandom.npz"     # per train feed: p_
+ dumps = "artifacts/teachers"                       # summed train scores of groups of members: teacher_<group>.npy, member count in teacher_<group>.n
+ mean11 = "artifacts/teachers/teacher_mean11.npy"   # teacher of the full-view, popularity-light and popularity-free students: centred mean of 11 click-label members
+ mean25 = "artifacts/teachers/teacher_mean25.npy"   # teacher of the _t25 students: centred mean of 25 click-label members
++hz_asis = "artifacts/teachers/teacher_hz_asis.npy"   # PATCH (our box, 26.11): our hivaze teachers
++hz_f5n = "artifacts/teachers/teacher_hz_f5n.npy"   # PATCH (our box, 26.11): our hivaze teachers
++hz_vote4c = "artifacts/teachers/teacher_hz_vote4c.npy"   # PATCH (our box, 28.11): model-4c teachers
++hz_vote4b = "artifacts/teachers/teacher_hz_vote4b.npy"   # PATCH (our box, 28.11): model-4b teachers
++hz_vote = "artifacts/teachers/teacher_hz_vote.npy"   # PATCH (our box, 27.11): model-4 teachers
++hz_mix = "artifacts/teachers/teacher_hz_mix.npy"   # PATCH (our box, 27.11): 50/50 mix of teacher_hz_f5n and our teacher16
+ 
+ [encoder.corpus]                           # token, target and count arrays of the trajectory-encoder corpora
+ all = "artifacts/data/pretrain"                      # train + val + test snapshots; the no_test models read it without its test sequences

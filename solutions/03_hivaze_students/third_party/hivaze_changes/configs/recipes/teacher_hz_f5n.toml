@@ -1,0 +1,7 @@
+# PATCH (our box, 26.11): per-feed-centred mean of our hivaze teachers hz_t951f, hz_t952f.
+
+name = "hz_f5n"
+
+[[dumps]]
+file = "teacher_hzF"
+members = ["hz_t951f", "hz_t952f"]

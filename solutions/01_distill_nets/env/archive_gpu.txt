@@ -1,0 +1,2 @@
+NVIDIA GeForce RTX 5060 Ti, 595.112.07
+CUDA Version: 13.2

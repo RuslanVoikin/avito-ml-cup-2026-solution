@@ -1,0 +1,7 @@
+# PATCH (our box, 28.11): per-feed-centred mean of the model-4c teachers (AVITO_ARCH=votes AVITO_VOTES=4c).
+
+name = "hz_vote4c"
+
+[[dumps]]
+file = "teacher_hzV4c"
+members = ["hz_vc951", "hz_vc952"]

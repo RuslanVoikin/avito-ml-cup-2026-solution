@@ -1,0 +1,22 @@
+{
+ "honest": {
+  "weights": {"KDP": 1.0, "AUX": 1.5, "DNX": 1.5, "AXD": 3.0},
+  "families": {
+   "KDP": ["nn-L-kdp-s31-b8-ft-e4", "nn-L-kdp-s33-b8-ft-e4"],
+   "AUX": ["srv-L-kdaux-s32-b8-ft-e4", "srv-L-kdaux-s34-b8-ft-e4"],
+   "DNX": ["nn-L-kddnx-s32-b8-ft-e4", "srv-L-kddnx-s34-b8-ft-e4"],
+   "AXD": ["srv-L-kdaxd-s32-b8-ft-e4", "nn-L-kdaxd-s34-b8-ft-e4", "srv-L-kdaxd-s36-b8-ft-e4"]
+  },
+  "fitted_by": "code/tools/scratch/honest_fit.py (runs/honest-fit/result.json, weights.final)"
+ },
+ "folds": {
+  "weight": 0.5,
+  "members": ["nn-L-kdaxdvf0-s32-b8", "nn-L-kdaxdvf1-s32-b8", "srv-L-kdaxdvf2-s32-b8", "srv-L-kdaxdvf3-s32-b8", "srv-L-kdaxdvf4-s32-b8"],
+  "members_2dec": ["nn-L-kdaxdvf0-s32-b8", "nn-L-kdaxdvf1-s32-b8", "srv-L-kdaxdvf3-s32-b8", "srv-L-kdaxdvf4-s32-b8"],
+  "members_2dec_note": "honestfit-plus-folds.parquet, the file of 2.12 that the team blend uses: fold 2 was still training, the other four folds"
+ },
+ "fviews": {
+  "ratio": [0.02751959015363752, 0.14650860736165103],
+  "fitted_by": "FVC_RATE=1 code/tools/scratch/fv_correct.py (runs/fv-correct-rate/result.json, ratio_final)"
+ }
+}

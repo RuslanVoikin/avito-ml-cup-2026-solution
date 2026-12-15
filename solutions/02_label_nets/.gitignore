@@ -1,0 +1,11 @@
+# environment
+.venv/
+__pycache__/
+# models, predictions and logs written by the scripts
+code/runs/
+# weights, predictions and submissions: not part of this code repository
+weights/
+weights-teacher/
+reference/
+submission/
+*.partial

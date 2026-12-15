@@ -1,0 +1,11 @@
+[project]
+name = "avito-ml-cup-2026-solution"
+version = "1.0.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "torch==2.10.0",
+    "numpy==1.26.4",
+    "polars==1.14.0",
+    "scipy==1.17.1",
+    "click==8.1.8",
+]

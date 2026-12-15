@@ -1,0 +1,64 @@
+member	kind	used_in	polished_from	init	epochs	lr	seed	train	held_out_feeds	teacher	distill_weight	f5_inputs	f5_head	vector_tables	age_mask	hist_mask	parameters	val_ndcg_snapshot_mean	original_run
+nn-184	reference	only in the two blend constants s and w_n (members without f5 inputs)			12	0.001	1001	8 chunks		runs/teacher15	2.0			runs/multi_tables			5163776	0.39701	
+nn-192	reference	only in the two blend constants s and w_n (members without f5 inputs)			12	0.001	1101	8 chunks		runs/teacher15	2.0			runs/multi_tables			5163776	0.39633	
+nn-194	reference	only in the two blend constants s and w_n (members without f5 inputs)			12	0.001	1001	8 chunks		runs/teacher15	2.0			runs/multi_tables,runs/aud_small_tables			5188544	0.39692	
+nn-231	reference	only in the two blend constants s and w_n (members without f5 inputs)			12	0.001	1701	8 chunks		runs/teacher16	2.0			runs/multi_clean_tables			5163776	0.39631	
+nn-233	reference	only in the two blend constants s and w_n (members without f5 inputs)			12	0.001	1701	8 chunks		runs/teacher16	2.0			runs/multi_clean_tables			5238080	0.39706	
+nn-292	HEADS	blend 124, blend 161			12	0.001	2301	8 chunks		runs/teacher16	2.0	xfeat_f5r	64	runs/multi_clean_tables			5168561	0.39870	
+nn-294	HEADS	blend 124, blend 161			12	0.001	2301	8 chunks		runs/teacher15	2.0	xfeat_f5r	64	runs/multi_clean_tables			5168561	0.39816	
+nn-311	F5R	blend 124			12	0.001	2101	8 chunks	66475	runs/teacherT15	2.0	xfeat_f5r		runs/multi_clean_tables			5183456	0.39953	
+nn-313	F5R	blend 124			12	0.001	2102	8 chunks	66475	runs/teacherT15	2.0	xfeat_f5r		runs/multi_clean_tables			5183456	0.39771	
+nn-312	F5N	blend 124			12	0.001	2101	8 chunks	66475	runs/teacherT15n	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39939	
+nn-314	F5N	blend 124			12	0.001	2102	8 chunks	66475	runs/teacherT15n	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.40015	
+nn-401	F5N	blend 124			12	0.001	2911	8 chunks	66475	runs/teacherT15n	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39918	
+nn-402	F5N	blend 124			12	0.001	2912	8 chunks	66475	runs/teacherT15n	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39821	
+nn-403	F5N	blend 124			12	0.001	2909	8 chunks	66475	runs/teacherT15n	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39983	
+nn-404	F5N	blend 124			12	0.001	2910	8 chunks	66475	runs/teacherT15n	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39907	
+nn-331	S31	blend 124, blend 161			12	0.001	2401	8 chunks		runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables			5168817	0.39906	
+nn-332	S31	blend 124, blend 161			12	0.001	2402	8 chunks		runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables			5168817	0.39957	
+nn-333	S31	blend 124, blend 161			12	0.001	2403	8 chunks		runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables			5168817	0.39913	
+nn-334	S31	blend 124, blend 161			12	0.001	2404	8 chunks		runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables			5168817	0.39906	
+nn-411	S31 with hold-out	base of the polish bench (top-up polish), base slot in blend 227			12	0.001	3101	8 chunks	66475	runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables			5168817	0.39851	
+nn-412	S31 with hold-out	base of the polish bench (top-up polish), base slot in blend 227			12	0.001	3102	8 chunks	66475	runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables			5168817	0.39822	
+nn-413	S31 with hold-out	base of the polish bench (top-up polish), base slot in blend 227			12	0.001	3103	8 chunks	66475	runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables			5168817	0.39879	
+nn-414	S31 with hold-out	base of the polish bench (top-up polish), base slot in blend 227			12	0.001	3104	8 chunks	66475	runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables			5168817	0.39934	
+nn-451	F5N-full	blend 161, base slot in blend 227			12	0.001	2911	8 chunks		runs/teacherT15n_cf	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.40055	
+nn-452	F5N-full	blend 161, base slot in blend 227			12	0.001	2912	8 chunks		runs/teacherT15n_cf	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39880	
+nn-453	F5N-full	blend 161, base slot in blend 227			12	0.001	2909	8 chunks		runs/teacherT15n_cf	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39933	
+nn-454	F5N-full	blend 161, base slot in blend 227			12	0.001	2910	8 chunks		runs/teacherT15n_cf	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39897	
+nn-3701	polish	blends 214 / 215 / 226 / 227 (polished)	nn-292	runs/nn-292-last	2	0.0001	2301	8 chunks		runs/teacher16	2.0	xfeat_f5r	64	runs/multi_clean_tables			5168561	0.39913	nn-701
+nn-3702	polish	blends 214 / 215 / 226 / 227 (polished)	nn-294	runs/nn-294-last	2	0.0001	2301	8 chunks		runs/teacher15	2.0	xfeat_f5r	64	runs/multi_clean_tables			5168561	0.39892	nn-702
+nn-3703	polish	blends 214 / 215 / 226 / 227 (polished)	nn-331	runs/nn-331-last	2	0.0001	2401	8 chunks		runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables			5168817	0.39905	nn-703
+nn-3704	polish	blends 214 / 215 / 226 / 227 (polished)	nn-332	runs/nn-332-last	2	0.0001	2402	8 chunks		runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables			5168817	0.39909	nn-704
+nn-3705	polish	blends 214 / 215 / 226 / 227 (polished)	nn-333	runs/nn-333-last	2	0.0001	2403	8 chunks		runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables			5168817	0.39923	nn-705
+nn-3706	polish	blends 214 / 215 / 226 / 227 (polished)	nn-334	runs/nn-334-last	2	0.0001	2404	8 chunks		runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables			5168817	0.39908	nn-706
+nn-3707	polish	blend 214	nn-311	runs/nn-311-last	2	0.0001	2101	8 chunks	66475	runs/teacherT15	2.0	xfeat_f5r		runs/multi_clean_tables			5183456	0.39943	nn-707
+nn-3708	polish	blend 214	nn-313	runs/nn-313-last	2	0.0001	2102	8 chunks	66475	runs/teacherT15	2.0	xfeat_f5r		runs/multi_clean_tables			5183456	0.39825	nn-708
+nn-3709	polish	blend 214	nn-312	runs/nn-312-last	2	0.0001	2101	8 chunks	66475	runs/teacherT15n	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39929	nn-709
+nn-3710	polish	blend 214	nn-314	runs/nn-314-last	2	0.0001	2102	8 chunks	66475	runs/teacherT15n	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.40047	nn-710
+nn-3711	polish	blend 214	nn-401	runs/nn-401-last	2	0.0001	2911	8 chunks	66475	runs/teacherT15n	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39962	nn-711
+nn-3712	polish	blend 214	nn-402	runs/nn-402-last	2	0.0001	2912	8 chunks	66475	runs/teacherT15n	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39871	nn-712
+nn-3713	polish	blend 214	nn-403	runs/nn-403-last	2	0.0001	2909	8 chunks	66475	runs/teacherT15n	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39999	nn-713
+nn-3714	polish	blend 214	nn-404	runs/nn-404-last	2	0.0001	2910	8 chunks	66475	runs/teacherT15n	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39967	nn-714
+nn-3715	polish	blends 215 / 226 / 227	nn-451	runs/nn-451-last	2	0.0001	2911	8 chunks		runs/teacherT15n_cf	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39983	nn-715
+nn-3716	polish	blends 215 / 226 / 227	nn-452	runs/nn-452-last	2	0.0001	2912	8 chunks		runs/teacherT15n_cf	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39872	nn-716
+nn-3717	polish	blends 215 / 226 / 227	nn-453	runs/nn-453-last	2	0.0001	2909	8 chunks		runs/teacherT15n_cf	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39933	nn-717
+nn-3718	polish	blends 215 / 226 / 227	nn-454	runs/nn-454-last	2	0.0001	2910	8 chunks		runs/teacherT15n_cf	2.0	xfeat_f5n		runs/multi_clean_tables			5188536	0.39804	nn-718
+nn-3671	polish	blends 226 / 227, top-up polish	nn-411	runs/nn-411-last	2	0.0001	3101	8 chunks	66475	runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables			5168817	0.39857	nn-671
+nn-3672	polish	blends 226 / 227, top-up polish	nn-412	runs/nn-412-last	2	0.0001	3102	8 chunks	66475	runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables			5168817	0.39790	nn-672
+nn-3673	polish	blends 226 / 227, top-up polish	nn-413	runs/nn-413-last	2	0.0001	3103	8 chunks	66475	runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables			5168817	0.39857	nn-673
+nn-3674	polish	blends 226 / 227, top-up polish	nn-414	runs/nn-414-last	2	0.0001	3104	8 chunks	66475	runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables			5168817	0.39942	nn-674
+nn-3771	polish + test-faithful vector masks	blend 237 (T term)	nn-411	runs/nn-411-last	2	0.0001	3101	8 chunks	66475	runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables	0.009,0.025,0.50,0.88	0.657,0.688,0.757,0.842,0.918,1.0	5168817	0.39905	nn-771
+nn-3772	polish + test-faithful vector masks	blend 237 (T term)	nn-412	runs/nn-412-last	2	0.0001	3102	8 chunks	66475	runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables	0.009,0.025,0.50,0.88	0.657,0.688,0.757,0.842,0.918,1.0	5168817	0.39817	nn-772
+nn-3773	polish + test-faithful vector masks	blend 237 (T term)	nn-413	runs/nn-413-last	2	0.0001	3103	8 chunks	66475	runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables	0.009,0.025,0.50,0.88	0.657,0.688,0.757,0.842,0.918,1.0	5168817	0.39790	nn-773
+nn-3774	polish + test-faithful vector masks	blend 237 (T term)	nn-414	runs/nn-414-last	2	0.0001	3104	8 chunks	66475	runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables	0.009,0.025,0.50,0.88	0.657,0.688,0.757,0.842,0.918,1.0	5168817	0.40000	nn-774
+nn-3901	polish + test-faithful vector masks	blend 237 (T term)	nn-292	runs/nn-292-last	2	0.0001	2301	8 chunks		runs/teacher16	2.0	xfeat_f5r	64	runs/multi_clean_tables	0.009,0.025,0.50,0.88	0.657,0.688,0.757,0.842,0.918,1.0	5168561	0.39863	nn-901
+nn-3902	polish + test-faithful vector masks	blend 237 (T term)	nn-294	runs/nn-294-last	2	0.0001	2301	8 chunks		runs/teacher15	2.0	xfeat_f5r	64	runs/multi_clean_tables	0.009,0.025,0.50,0.88	0.657,0.688,0.757,0.842,0.918,1.0	5168561	0.39831	nn-902
+nn-3903	polish + test-faithful vector masks	blend 237 (T term)	nn-331	runs/nn-331-last	2	0.0001	2401	8 chunks		runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables	0.009,0.025,0.50,0.88	0.657,0.688,0.757,0.842,0.918,1.0	5168817	0.39933	nn-903
+nn-3904	polish + test-faithful vector masks	blend 237 (T term)	nn-332	runs/nn-332-last	2	0.0001	2402	8 chunks		runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables	0.009,0.025,0.50,0.88	0.657,0.688,0.757,0.842,0.918,1.0	5168817	0.39924	nn-904
+nn-3905	polish + test-faithful vector masks	blend 237 (T term)	nn-333	runs/nn-333-last	2	0.0001	2403	8 chunks		runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables	0.009,0.025,0.50,0.88	0.657,0.688,0.757,0.842,0.918,1.0	5168817	0.39977	nn-905
+nn-3906	polish + test-faithful vector masks	blend 237 (T term)	nn-334	runs/nn-334-last	2	0.0001	2404	8 chunks		runs/teacher16	2.0	xfeat_f5n	64	runs/multi_clean_tables	0.009,0.025,0.50,0.88	0.657,0.688,0.757,0.842,0.918,1.0	5168817	0.39919	nn-906
+nn-3907	polish + test-faithful vector masks	blend 237 (T term)	nn-451	runs/nn-451-last	2	0.0001	2911	8 chunks		runs/teacherT15n_cf	2.0	xfeat_f5n		runs/multi_clean_tables	0.009,0.025,0.50,0.88	0.657,0.688,0.757,0.842,0.918,1.0	5188536	0.40015	nn-907
+nn-3908	polish + test-faithful vector masks	blend 237 (T term)	nn-452	runs/nn-452-last	2	0.0001	2912	8 chunks		runs/teacherT15n_cf	2.0	xfeat_f5n		runs/multi_clean_tables	0.009,0.025,0.50,0.88	0.657,0.688,0.757,0.842,0.918,1.0	5188536	0.39871	nn-908
+nn-3909	polish + test-faithful vector masks	blend 237 (T term)	nn-453	runs/nn-453-last	2	0.0001	2909	8 chunks		runs/teacherT15n_cf	2.0	xfeat_f5n		runs/multi_clean_tables	0.009,0.025,0.50,0.88	0.657,0.688,0.757,0.842,0.918,1.0	5188536	0.39961	nn-909
+nn-3910	polish + test-faithful vector masks	blend 237 (T term)	nn-454	runs/nn-454-last	2	0.0001	2910	8 chunks		runs/teacherT15n_cf	2.0	xfeat_f5n		runs/multi_clean_tables	0.009,0.025,0.50,0.88	0.657,0.688,0.757,0.842,0.918,1.0	5188536	0.39847	nn-910
